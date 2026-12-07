@@ -22,7 +22,7 @@ Organization Administrators can select the bundled Inter, Manrope, or Nunito San
 
 Also implemented from the SRS: FR1 (organization registration), FR2 (role-based accounts for Procurement Officer, Inventory Manager, Organization Administrator, Finance Department, and Institution Management), NFR3 (each organization sees only its own data), NFR4 (organization-configurable role permissions), NFR6 (every recommendation shows its reasoning), NFR10 (fallback when history is short).
 
-**Not implemented** (say so honestly if asked): FR4 CSV import, FR12/FR13 decision recording and Organizational Memory personalization, FR15/FR16, FR17-FR19. Supplier quality and on-time delivery are not tracked, so Analytics does not present them as measured performance.
+**Not implemented** : FR4 CSV import, FR12/FR13 decision recording and Organizational Memory personalization, FR15/FR16, FR17-FR19. Supplier quality and on-time delivery are not tracked, so Analytics does not present them as measured performance.
 
 ## Run it
 
@@ -53,7 +53,7 @@ There is no default username or password. The demo seed command requires you to 
 
 Newly registered organizations receive a synthetic starter catalog, supplier prices, and purchase/consumption history so dashboards, forecasts, planning, and analytics are populated immediately. Replace the sample records with real organization data before operational use.
 
-## Demo script (about 8 minutes)
+## Demo script 
 
 1. **Registration**: open the app, click *Register organization*, submit empty (validation messages), enter a weak password (rejected), a duplicate username (rejected), then register properly. Mention: password hashed (show `User.password` starts with `pbkdf2_` in the Django admin or shell), org + admin profile created in one transaction.
 2. **Login / logout** with the demo accounts; show a wrong password gives one generic error.
