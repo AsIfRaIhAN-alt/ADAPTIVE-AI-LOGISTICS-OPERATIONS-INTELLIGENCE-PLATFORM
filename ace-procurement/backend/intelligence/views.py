@@ -2,19 +2,15 @@ from django.shortcuts import get_object_or_404
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from accounts.models import Profile
-from accounts.permissions import role_required
+from accounts.permissions import permission_required
 from inventory.models import Item
 
 from .services import dashboard_summary, forecast_for_item, recommendation_for_item
 
-# SRS section 3: forecasts and recommendations are for the Manager (and system admin).
-MANAGERS = role_required(Profile.ROLE_ADMIN, Profile.ROLE_MANAGER)
-
 
 class ForecastView(APIView):
     """FR9: GET /api/forecast/?item=<id> -> next-month demand with an error range."""
-    permission_classes = [MANAGERS]
+    permission_classes = [permission_required("forecast")]
 
     def get(self, request):
         org = request.user.profile.organization
@@ -38,7 +34,7 @@ class ForecastView(APIView):
 
 class DashboardView(APIView):
     """GET /api/dashboard/ -> KPI cards, demand chart data, risk alerts, recent purchases."""
-    permission_classes = [MANAGERS]
+    permission_classes = [permission_required("dashboard")]
 
     def get(self, request):
         return Response(dashboard_summary(request.user.profile.organization))
@@ -46,7 +42,7 @@ class DashboardView(APIView):
 
 class RecommendationListView(APIView):
     """FR11: GET /api/recommendations/ -> one recommendation per item that has history."""
-    permission_classes = [MANAGERS]
+    permission_classes = [permission_required("planning", "analytics")]
 
     def get(self, request):
         org = request.user.profile.organization

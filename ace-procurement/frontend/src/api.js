@@ -42,8 +42,17 @@ export async function api(path, { method = "GET", body } = {}) {
   let data = null;
   try { data = await res.json(); } catch { /* non-JSON body */ }
   if (!res.ok) {
+    if (data === null) {
+      throw new ApiError(
+        res.status,
+        [`The server returned an unreadable error response (HTTP ${res.status}). Please try again or contact support.`]
+      );
+    }
     const fields = data && typeof data === "object" && !data.detail ? data : {};
     throw new ApiError(res.status, flatten(data), fields);
+  }
+  if (data === null) {
+    throw new ApiError(res.status, ["The server returned an invalid response. Please try again or contact support."]);
   }
   return data;
 }

@@ -1,20 +1,16 @@
 from rest_framework import mixins, viewsets
 from rest_framework.exceptions import ValidationError
 
-from accounts.models import Profile
-from accounts.permissions import role_required
+from accounts.permissions import permission_by_method
 
 from .models import Item, Supplier, SupplierPrice, Transaction
 from .serializers import (ItemSerializer, SupplierPriceSerializer, SupplierSerializer,
                           TransactionSerializer)
 from .stock import replay
 
-ALL_STAFF = role_required(Profile.ROLE_ADMIN, Profile.ROLE_MANAGER, Profile.ROLE_STORE)
-
-
 class OrgScopedViewSet(viewsets.ModelViewSet):
     """Every query is limited to the caller's own organization (SRS NFR3)."""
-    permission_classes = [ALL_STAFF]
+    permission_classes = [permission_by_method("inventory_view", "inventory_edit")]
     org_field = "organization"
 
     def _org(self):
@@ -57,6 +53,7 @@ class SupplierPriceViewSet(OrgScopedViewSet):
 class TransactionViewSet(OrgScopedViewSet):
     queryset = Transaction.objects.select_related("item", "supplier")
     serializer_class = TransactionSerializer
+    permission_classes = [permission_by_method("transactions_view", "transactions_edit")]
     http_method_names = ["get", "post", "put", "patch", "delete", "head", "options"]
 
     def get_queryset(self):

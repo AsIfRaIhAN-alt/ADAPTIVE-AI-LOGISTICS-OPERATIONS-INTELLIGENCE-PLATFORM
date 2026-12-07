@@ -69,9 +69,9 @@ class IntelligenceApiTests(APITestCase):
         self.assertTrue(resp.data["demand"]["actual"])
         self.assertGreater(resp.data["demand"]["next_month"]["forecast"], 0)
         self.auth(self.store_token)
-        self.assertEqual(self.client.get("/api/dashboard/").status_code, 403)
+        self.assertEqual(self.client.get("/api/dashboard/").status_code, 200)
 
-    def test_store_officer_cannot_see_forecasts(self):
+    def test_inventory_manager_can_forecast_but_cannot_access_planning(self):
         self.auth(self.store_token)
+        self.assertEqual(self.client.get(f"/api/forecast/?item={self.item.id}").status_code, 200)
         self.assertEqual(self.client.get("/api/recommendations/").status_code, 403)
-        self.assertEqual(self.client.get(f"/api/forecast/?item={self.item.id}").status_code, 403)
