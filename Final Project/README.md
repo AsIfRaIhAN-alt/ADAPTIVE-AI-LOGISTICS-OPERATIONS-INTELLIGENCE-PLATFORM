@@ -1,4 +1,4 @@
-<p align="center"><img src="frontend/public/ace-procurement-logo.png" width="640" alt="ACE Procurement Intelligence"></p>
+
 
 # ACE ProcureIQ
 ### Procurement, Sales and Demand Intelligence for Educational Institutions and Campus Shops
