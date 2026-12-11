@@ -1,287 +1,644 @@
+<p align="center"><img src="frontend/public/ace-procurement-logo.png" width="640" alt="ACE Procurement Intelligence"></p>
+
 # ACE ProcureIQ
+### Procurement, Sales and Demand Intelligence for Educational Institutions and Campus Shops
 
-**Procurement, sales and demand intelligence for educational institutions and campus shops.**
-SE331 Software Engineering Design Capstone · Md Asif Raihan (241-35-340)
+ACE ProcureIQ is a web-based procurement and inventory intelligence system designed to help educational institutions, campus shops, laboratories, and departments manage their purchasing, inventory, sales, suppliers, and financial activities more efficiently.
 
-ACE ProcureIQ records purchases, stock, sales and customers, and uses machine learning to:
+The system combines inventory management, demand forecasting, supplier price prediction, and machine-learning-based recommendations to support better purchasing decisions.
 
-- **forecast demand** for every item for the next 3 months, with an 80% range;
-- **forecast supplier prices** 1–3 months ahead and alert when a price is likely to rise or fall;
-- **warn about understock, overstock and expiry** before they happen;
-- **recommend what, how much, when and from whom to buy**, with the reasoning shown;
-- **segment customers with RFM** (Recency, Frequency, Monetary value) and suggest an action per segment;
-- **learn the organization's buying habit** from confirmed decisions (Organizational Memory) and measure whether that helps.
-
-| Layer | Technology |
-|---|---|
-| Backend | Python 3.10+, Django 5, Django REST Framework, token authentication |
-| Database | SQLite (development) |
-| Machine learning | scikit-learn `HistGradientBoostingRegressor` (point + 10%/90% quantile models), `IsolationForest`, NumPy |
-| Frontend | React 18, Vite 5, hand-written SVG charts (no chart library) |
+Instead of relying entirely on manual records and estimations, ACE ProcureIQ provides data-driven insights that help organizations understand what they need to purchase, when they should purchase it, how much they should order, and which supplier may be the most suitable.
 
 ---
 
-## 1. Quick start (Windows)
+---
 
-You need **Python 3.12** (python.org, tick *Add python.exe to PATH*) and **Node.js LTS** (nodejs.org).
+## Table of Contents
 
-**Double-click `start.bat`** in the ACE-ProcureIQ folder (or run `.\start.bat` in a VS Code terminal). It:
+1. [Project Overview](#1-project-overview)
+2. [Problem Statement](#2-problem-statement)
+3. [Project Objectives](#3-project-objectives)
+4. [Key Features](#4-key-features)
+5. [User Roles](#5-user-roles)
+6. [Technology Stack](#6-technology-stack)
+7. [System Architecture](#7-system-architecture)
+8. [Machine Learning and Intelligence](#8-machine-learning-and-intelligence)
+9. [Database Overview](#9-database-overview)
+10. [Project Structure](#10-project-structure)
+11. [Installation and Setup](#11-installation-and-setup)
+12. [Running the Application](#12-running-the-application)
+13. [Demo Accounts](#13-demo-accounts)
+14. [Running Tests](#14-running-tests)
+15. [Security](#15-security)
+16. [Limitations](#16-limitations)
+17. [Future Enhancements](#17-future-enhancements)
+18. [Author Information](#18-author-information)
 
-1. creates the Python environment in `backend\venv` (first time only);
-2. installs the Python packages (first time, and whenever `requirements.txt` changes);
-3. creates or updates the database (every time; safe to repeat);
-4. trains the forecasting models into `backend\ml_store` (first time only, about 30 seconds);
-5. installs the frontend packages (first time only);
-6. opens two windows, **ACE backend** and **ACE frontend**, and opens http://localhost:5173 in your browser.
+---
 
-Keep the two windows open while you use the app; close them to stop it. The first run takes a few minutes, later runs start in seconds.
+## 1. Project Overview
 
-Register an organization and keep *“Fill with 3 years of simulated demo data”* ticked; every screen is populated immediately.
+ACE ProcureIQ is designed to modernize procurement and inventory management by combining traditional business operations with intelligent data analysis.
 
-**Start again with an empty system:** close the two windows and double-click `reset_demo.bat`, then `start.bat`.
+The platform provides a centralized environment where users can manage stock movements, purchases, sales, suppliers, customers, budgets, and expenses.
 
-**Updating to a new version:** extract the new zip over this folder (replace files when asked). Your database, Python environment, models and `node_modules` are not in the zip, so they are kept; `start.bat` applies any database changes.
+Its machine-learning capabilities analyze historical data to generate demand forecasts, predict supplier price movements, identify inventory risks, and recommend purchasing quantities.
 
-### Manual start (macOS / Linux, or if you prefer)
+The system also includes an Organizational Memory feature that learns from previous purchasing decisions and adapts future recommendations to an organization's purchasing habits.
+
+**Main idea:** Help organizations move from reactive purchasing to informed, predictive, and data-supported procurement management.
+
+---
+
+## 2. Problem Statement
+
+Many educational institutions and campus shops still depend on spreadsheets, paper registers, and manual estimations to manage their procurement activities.
+
+This approach creates several challenges:
+
+- **Unplanned purchasing:** Organizations often purchase supplies without accurately estimating future demand.
+- **Inventory problems:** Overstocking and stock shortages can affect daily operations.
+- **Price uncertainty:** Supplier price changes make it difficult to identify suitable purchasing times.
+- **Limited financial visibility:** Manual budget and expense tracking makes financial planning difficult.
+- **Lack of historical analysis:** Previous purchasing decisions are not always properly recorded or analyzed.
+- **Inefficient supplier selection:** Comparing supplier prices, delivery times, and quality manually can be time-consuming.
+
+ACE ProcureIQ addresses these challenges through centralized record management, forecasting, automated analysis, and explainable purchasing recommendations.
+
+---
+
+## 3. Project Objectives
+
+The main objectives of ACE ProcureIQ are:
+
+1. Maintain reliable records of inventory, purchases, stock movements, sales, and customers.
+2. Forecast future product demand using historical data.
+3. Predict supplier price movements to support better purchasing decisions.
+4. Generate purchasing recommendations based on demand, stock levels, budget, and supplier information.
+5. Provide role-based access for different organizational users.
+6. Improve financial visibility through budget utilization, expense tracking, and profit analysis.
+7. Learn from previous purchasing decisions through Organizational Memory.
+8. Provide a more transparent and efficient procurement management process.
+
+---
+
+## 4. Key Features
+
+### 4.1 Inventory Management
+- Manage inventory items and categories.
+- Maintain supplier information and supplier prices.
+- Record purchases, stock issues, and physical stock counts.
+- Track inventory movements.
+- Identify understock, overstock, and expiry risks.
+
+### 4.2 Procurement Management
+- Generate intelligent purchase recommendations.
+- Calculate suggested purchasing quantities.
+- Compare suppliers based on price, delivery time, and quality.
+- Create purchase orders.
+- Track purchase order status and goods receipt.
+- Consider existing orders when generating new recommendations.
+
+### 4.3 Demand Forecasting
+- Forecast item demand for the next three months.
+- Display an 80% forecast range.
+- Compare machine learning predictions with simpler forecasting methods.
+- Provide confidence information for items with limited historical records.
+
+### 4.4 Supplier Price Forecasting
+- Predict supplier price movements one to three months ahead.
+- Identify potential price increases and decreases.
+- Provide purchasing-time recommendations.
+- Display seasonal purchasing information.
+
+### 4.5 Organizational Memory
+- Learn from previous purchasing decisions.
+- Analyze the relationship between recommended and actual purchasing quantities.
+- Adapt future recommendations according to organizational purchasing habits.
+- Allow users to review and manage learned information.
+
+### 4.6 Sales and Customer Management
+- Maintain customer records.
+- Generate sales invoices.
+- Support cash, partial, and credit payments.
+- Track outstanding customer balances.
+- Analyze customer purchasing behavior.
+
+### 4.7 RFM Customer Segmentation
+The system uses RFM analysis to classify customers based on:
+
+- Recency
+- Frequency
+- Monetary Value
+
+This helps organizations understand customer behavior and identify opportunities for personalized offers.
+
+### 4.8 Budget and Financial Management
+- Manage organizational and departmental budgets.
+- Track expenses.
+- Monitor budget utilization.
+- Generate cash-flow forecasts.
+- Analyze profit and loss.
+- Identify profitable and underperforming products.
+
+### 4.9 Alerts and Risk Detection
+- Inventory-related alerts.
+- Supplier price alerts.
+- Budget-related alerts.
+- Unusual purchasing detection.
+- Market price notifications.
+
+### 4.10 What-if Planning
+Allows users to evaluate alternative purchasing situations by changing demand assumptions or available budgets and comparing the resulting purchasing plans.
+
+### 4.11 Market Price Watch
+Uses publicly available Bangladesh Trade Corporation (TCB) daily price reports to monitor selected market prices.
+
+---
+
+## 5. User Roles
+
+ACE ProcureIQ supports five organizational roles.
+
+| Role | Responsibilities |
+|---|---|
+| System Administrator | Manages users, roles, organization settings, and administrative functions. |
+| Administrator / Manager | Oversees organizational operations, procurement, inventory, and financial activities. |
+| Procurement / Store Officer | Manages inventory, suppliers, purchases, stock movements, and purchase orders. |
+| Finance / Accounts | Manages expenses, budgets, payments, financial records, and customer analysis. |
+| Department Head | Monitors departmental requirements, budgets, and purchasing recommendations. |
+
+Each role receives access according to its assigned permissions.
+
+---
+
+## 6. Technology Stack
+
+The project uses the following technologies:
+
+### Frontend
+- React 18
+- Vite 5
+- JavaScript
+- JSX
+- HTML and CSS
+- SVG-based charts
+
+### Backend
+- Python 3.12
+- Django 5
+- Django REST Framework
+- Token Authentication
+
+### Machine Learning
+- Scikit-learn
+- NumPy
+- Gradient Boosting
+- Joblib
+
+### Database
+- SQLite
+- Django ORM
+
+PostgreSQL is recommended for production deployment.
+
+### Additional Libraries and Tools
+- OpenPyXL
+- xlrd
+- Git and GitHub
+- VS Code
+
+---
+
+## 7. System Architecture
+
+ACE ProcureIQ follows a three-tier web application architecture.
+
+### Presentation Layer
+The React frontend provides the user interface, dashboards, forms, charts, and navigation.
+
+### Application Layer
+The Django REST Framework backend handles:
+- Authentication and authorization.
+- API requests and responses.
+- Data validation.
+- Business logic.
+- Inventory and procurement operations.
+- Machine-learning service integration.
+
+### Data Layer
+The database stores organizational information, user profiles, inventory records, suppliers, purchases, sales, financial records, and forecasting information.
+
+Machine-learning models are stored separately using Joblib.
+
+### Request Flow
+
+1. A user accesses the React application.
+2. The user authenticates through the Django backend.
+3. The backend validates the user's identity and permissions.
+4. API requests are processed through the appropriate backend services.
+5. The database provides the required information.
+6. Machine-learning services perform forecasting and analysis when required.
+7. The backend returns JSON responses.
+8. React displays the information to the user.
+
+---
+
+## 8. Machine Learning and Intelligence
+
+Machine learning is one of the major components of ACE ProcureIQ.
+
+The system uses historical and simulated data to train models and generate predictions.
+
+### Demand Forecasting
+
+The demand forecasting module predicts future item requirements using Gradient Boosting.
+
+It generates:
+- Three-month demand forecasts.
+- An 80% forecast range.
+- Item-level forecast accuracy information.
+
+### Price Forecasting
+
+The price forecasting module estimates supplier price movements for one to three months ahead.
+
+It helps users identify possible price increases or decreases and make better purchasing decisions.
+
+### Inventory Risk Detection
+
+The system classifies inventory conditions into categories such as:
+
+- Understock
+- Overstock
+- Expiry Risk
+- Healthy
+
+### Organizational Memory
+
+Organizational Memory learns purchasing patterns from confirmed user decisions.
+
+After five confirmed decisions for an item, the learned purchasing factor can influence future recommendations.
+
+### Model Evaluation
+
+The project evaluates its forecasting models against baseline approaches using held-out data.
+
+| Evaluation | Model Result | Baseline |
+|---|---:|---:|
+| Demand forecasting error (WAPE) | 16.0% | 18.6% |
+| Three-month price forecasting error | 3.83 percentage points | 6.32 percentage points |
+| Price direction accuracy | 87.1% | — |
+
+These results are based on the project's simulated evaluation data and should not be interpreted as guaranteed accuracy on real-world organizational data.
+
+---
+
+## 9. Database Overview
+
+ACE ProcureIQ uses a relational database managed through Django ORM.
+
+The database contains 23 tables and 185 fields, including Django authentication and token tables.
+
+The database supports:
+
+- User accounts and organizational profiles.
+- Departments and categories.
+- Inventory items and suppliers.
+- Supplier price history.
+- Stock transactions.
+- Customers and sales invoices.
+- Invoice line items.
+- Expenses and payments.
+- Purchase recommendations.
+- Organizational Memory.
+- Purchase orders and purchase order lines.
+- Forecast snapshots and market price information.
+
+The database uses primary keys, foreign keys, relationships, and constraints to maintain data consistency.
+
+Organization-level data isolation is implemented to prevent users from accessing another organization's records.
+
+---
+
+## 10. Project Structure
+
+The main project directories are organized as follows:
+
+```text
+ACE-ProcureIQ/
+│
+├── backend/
+│   ├── accounts/
+│   ├── inventory/
+│   ├── sales/
+│   ├── intelligence/
+│   ├── ml_store/
+│   ├── manage.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   ├── vite.config.js
+│   └── index.html
+│
+├── start.bat
+├── reset_demo.bat
+├── README.md
+└── .gitignore
+```
+
+**Note:** This is a high-level overview of the main project components. Individual directories may contain additional files, configurations, and supporting modules.
+
+---
+
+## 11. Installation and Setup
+
+### System Requirements
+
+Before installing the project, make sure the following software is available:
+
+- Python 3.12
+- Node.js LTS
+- npm
+- Modern web browser
+- Visual Studio Code (recommended)
+- Approximately 500 MB of free disk space
+
+### Option 1: Windows Quick Start
+
+The project includes a Windows startup script.
+
+1. Download or clone the project repository.
+2. Extract the project folder.
+3. Open the `ACE-ProcureIQ` folder.
+4. Double-click `start.bat`.
+5. Wait for the backend and frontend environments to initialize.
+6. Open the browser at:
+
+```text
+http://localhost:5173
+```
+
+7. Select **Register an Organization**.
+8. Complete the registration process.
+9. Keep the sample-data option enabled if you want to explore the demonstration data.
+
+The startup script handles environment creation, dependency installation, database setup, model training, and application startup.
+
+### Option 2: Manual Installation
+
+#### Step 1: Open the Project
+
+Open the extracted project folder in Visual Studio Code.
+
+#### Step 2: Set Up the Backend
+
+Open a terminal and run:
 
 ```bash
 cd backend
+```
+
+Create a Python virtual environment:
+
+```bash
 python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
+```
+
+Activate the environment.
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**macOS / Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+Install backend dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+#### Step 3: Configure the Database
+
+Run:
+
+```bash
 python manage.py makemigrations accounts inventory sales intelligence
+```
+
+Then:
+
+```bash
 python manage.py migrate
+```
+
+#### Step 4: Train the Machine Learning Models
+
+Run:
+
+```bash
 python manage.py train_models
+```
+
+This command trains the models and creates the model store.
+
+#### Step 5: Start the Backend Server
+
+Run:
+
+```bash
 python manage.py runserver
 ```
-and in a second terminal: `cd frontend`, `npm install`, `npm run dev`.
 
-### Demo organization with one account per role (optional)
+The backend will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+#### Step 6: Set Up the Frontend
+
+Open a second terminal.
+
+Navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install the frontend dependencies:
+
+```bash
+npm install
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+The frontend will be available at:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## 12. Running the Application
+
+After starting both the backend and frontend:
+
+1. Open your browser.
+2. Visit `http://localhost:5173`.
+3. Register a new organization or use the demonstration setup.
+4. Log in using your account.
+5. Explore the dashboard and available modules.
+6. Add inventory items and supplier information.
+7. Record purchasing and stock transactions.
+8. Explore forecasting, purchasing recommendations, financial analysis, and other available features.
+
+The application uses the Django backend for data processing and the React frontend for displaying information.
+
+---
+
+## 13. Demo Accounts
+
+The project provides a management command for creating demonstration accounts.
+
+Run the following command from the backend directory:
 
 ```bash
 python manage.py seed_demo --password "Choose-A-Strong-Pass1"
 ```
 
-Creates *DIU Campus Supershop* with users `demo_admin`, `demo_manager`, `demo_procurement`, `demo_finance` and `demo_dept_head`, all with that password.
+This creates the following demonstration users:
 
-### Tests
+| Username | Role |
+|---|---|
+| demo_admin | System Administrator |
+| demo_manager | Administrator / Manager |
+| demo_procurement | Procurement / Store Officer |
+| demo_finance | Finance / Accounts |
+| demo_dept_head | Department Head |
+
+All demonstration accounts use the password supplied in the command.
+
+**Important:** Replace demonstration credentials with secure credentials before using the application in a real environment.
+
+---
+
+## 14. Running Tests
+
+ACE ProcureIQ includes automated tests for important system functionalities.
+
+### Run All Backend Tests
+
+From the backend directory:
 
 ```bash
-cd backend
-python manage.py test                              # everything (API + ML)
-python -m unittest intelligence.tests.test_ml      # ML core only, no database needed
+python manage.py test
 ```
+
+The project report records 72 automated backend tests.
+
+### Run Machine Learning Tests Separately
+
+```bash
+python -m unittest intelligence.tests.test_ml
+```
+
+These tests focus on the machine-learning core and can run independently of the database.
+
+Testing covers areas including:
+- Authentication and permissions.
+- Inventory management.
+- Stock movement validation.
+- Procurement operations.
+- Data integrity.
+- Forecasting and machine-learning functionality.
+- Financial operations.
+- Organizational data isolation.
 
 ---
 
-## 2. Features
+## 15. Security
 
-| Area | What it does | SRS |
-|---|---|---|
-| Organization registration, login, roles | Five roles: System Administrator, Manager, Procurement/Store Officer, Finance, Department Head. Each sees only what it needs. | FR1, FR2, NFR4 |
-| Data isolation | Every query is limited to the caller's organization | NFR3 |
-| Inventory | Items (Bangla or English names), categories, suppliers with delivery time and quality, supplier price lists | FR3, FR5, NFR11 |
-| Purchases & stock | Purchases, issues to departments, physical counts. Stock is calculated, never typed; over-consumption is rejected | FR3 |
-| Sales | Invoices with dynamic product dropdowns and live stock check, discounts, credit sales, payments, printing | Future work |
-| Customers | Profiles, purchase history, outstanding balance, RFM segment | Future work |
-| **Demand forecasting** | Gradient boosting, 3 months ahead, 80% range, per-item backtest against a moving average, cold-start fallback | FR9, FR14, NFR10 |
-| **Price forecasting & alerts** | Gradient boosting on price history, 1–3 months ahead, alert at ±5% | FR10, future work |
-| **Inventory risk** | Understock, overstock and expiry risk with severity | FR6 |
-| **Purchase plan** | Quantity, order-by date and supplier; buys ahead before a price rise, buys less before a fall; respects shelf life, storage and budget | FR11, FR18, NFR6 |
-| **Decisions & Organizational Memory** | Accept / change / reject with a required reason, optional purchase recording, learning only when confirmed, applied after 5 decisions | FR12, FR13, FR17 |
-| **RFM analysis** | 1–5 R, F, M scores, 11 segments, R×FM grid, actions, popular items per segment, customers whose segment got worse in 90 days | Future work |
-| Alerts | Stock, price, budget, unusual purchases and customer churn; dismiss per month | FR8 |
-| Unusual purchases | Isolation Forest on cost and quantity with plain-language reasons | FR15 |
-| Finance | Revenue, cost of goods, expenses, gross and net profit, organization and department budget utilization, receivables | FR7 |
-| Model evaluation | Hold-out accuracy vs baselines and the generic vs organization-history vs personalized comparison, via `python manage.py train_models` and the admin-only `/api/models/` endpoint (not shown to customers) | FR19, NFR7 |
-| Import / export | CSV import with preview and all-or-nothing validation (items, suppliers, prices, transactions, customers, sales); CSV export of everything including the plan, forecasts and RFM | FR4, FR5, FR20 |
-| Usability | Light/dark theme, responsive layout for phones | NFR5 |
+Security and data protection are important parts of ACE ProcureIQ.
 
-### Decision tools
+The application includes:
 
-| Feature | What it does | Where |
-|---|---|---|
-| **One-click purchase orders** | *Create purchase orders* on the purchase plan makes one draft order per supplier from the recommended quantities. Edit, print or save as PDF, send on WhatsApp or email, then *Mark received* to record the purchases and update stock. Open orders are subtracted from future recommendations, so nothing is ordered twice. | Purchase plan, Purchase orders |
-| **What-if planner** | Change demand (overall or for one category), supplier prices, delivery delays or the budget and see how the plan, cost and risks change. Nothing is saved. | Purchase plan → What-if planner |
-| **Best time to buy** | For each item, the usual price in every calendar month compared with the yearly trend, with advice on when to stock up. | Forecasts (below the price outlook) |
-| **Personal offers** | For each RFM segment, a ready-made WhatsApp message in English or Bangla with each customer's favourite item and a suggested discount. | RFM analysis → Personal offers |
-| **Cash-flow forecast** | Expected cash for the next 8 weeks from forecast sales, collections, planned purchases, open orders and expenses, with a warning before cash runs short. | Finance |
-| **Profit per item** | Revenue, cost, profit, margin and stock days per item, labelled Star, Volume, Niche, Slow or Loss. | Profit & pricing |
-| **Price advisor** | Compares selling prices with today's and the forecast supplier cost and suggests a price that keeps your target margin; *Apply* updates the item. | Profit & pricing → Price advisor |
-| **Forecast accuracy** | Every month, compares the saved forecast with what really sold (or a backtest for older months), per item and overall. | Forecasts → How accurate were we? |
+- Token-based authentication.
+- Secure password hashing using Django's password-hashing system.
+- Password validation.
+- Role-based access control.
+- Organization-level data isolation.
+- Backend input validation.
+- Permission checks for protected API operations.
+- Protection against invalid stock and financial transactions.
 
-### Market watch: free TCB prices (automatic)
-
-ACE keeps track of market prices on its own, for free, using the official **TCB (Trading Corporation of Bangladesh) daily retail market price report for Dhaka** (https://tcb.gov.bd/pages/daily-rmps). TCB publishes one Bangla Excel file per working day.
-
-- **No setup and no cost.** While the server runs, a background agent downloads the newest TCB report (it looks every 6 hours) and updates every watched item whenever a newer report appears. New items are matched within a few minutes.
-- **Matching:** item names in English or Bangla are matched to TCB commodities (rice by type, flour, soybean/palm oil loose or bottled, lentils, sugar, salt, eggs, onion, garlic, ginger, potato, spices, dates, milk powder, chicken, beef, mutton), with unit conversion. For example, a dozen eggs = 3 হালি and a 5 kg bag = 5 × per-kg price. You can choose the TCB commodity and conversion yourself on the Market watch page.
-- **What you get:** today's Dhaka market range per your unit; the price a week, a month and a year ago; the trend; comparison with your supplier and selling prices; and alerts such as "paying more than the market" and "market price rising".
-- **Limits:** TCB covers essentials only, so items like toner, cosmetics and noodles show "not in TCB list". Prices are Dhaka retail prices.
-- **Run once from the terminal:** `python manage.py research_market`.
-- **Security:** downloads keep HTTPS certificate checks on. tcb.gov.bd sends an incomplete certificate chain, so the missing intermediate certificate is fetched from the address inside the server's certificate, the same way browsers do.
-- **Optional, paid:** Settings → *Optional: AI web search* can research items that TCB does not cover with the Claude API web search tool. This needs an Anthropic API key and is billed by Anthropic, so leave it empty to stay free.
-
-Not included: the natural-language assistant (FR16; rated *Not needed* in the questionnaire), sales returns, and multi-branch support.
+The backend validates requests before processing them to maintain data consistency and prevent unauthorized operations.
 
 ---
 
-## 3. How the machine learning works
+## 16. Limitations
 
-All ML code is framework-independent and lives in `backend/intelligence/ml/`.
+Although ACE ProcureIQ provides several intelligent procurement features, the current version has some limitations:
 
-### 3.1 Synthetic training data (`synthetic.py`)
-
-There is no large real dataset, so the models are trained on simulated monthly series that follow the patterns found during elicitation:
-
-- **Demand:** base level × slow trend × season (academic semesters, Eid/Ramadan festivals, summer, winter) × noise × occasional promotions.
-- **Prices:** inflation drift + seasonal swings (festival, lean season, produce harvest) + AR(1) noise + supply shocks.
-
-`train_models` generates 500 demand and 500 price series of 36 months each.
-
-### 3.2 Models (`features.py`, `forecasting.py`)
-
-One **global** gradient-boosting model per task is trained on all series together:
-
-- Demand is divided by the item's recent average, so one model fits items of any size. Features: lags 1–6 and 12, 3/6-month averages, same month last year, last year's growth, slope, variability, target month (sin/cos), horizon, history length.
-- Price is modelled as the log change from today's price. Features: returns over 1, 2, 3, 6 and 12 months, volatility, last year's change over the same period, distance from the 12-month average, slope, target month, horizon.
-- Each task has three models: point (squared error) and 10% / 90% quantiles, giving an 80% range.
-
-**Cold start:** with fewer than 6 months of history, demand uses the average of recent months (labelled *low confidence*) and price uses a damped trend without alerts. Per item, a backtest over the last 6 months switches to the moving average if it is clearly more accurate for that item.
-
-### 3.3 Hold-out results (seed 42)
-
-Trained on 80% of the series and tested on the last 6 months of the other 20%:
-
-| Demand, next month (WAPE, lower is better) | Error |
-|---|---|
-| **Gradient boosting** | **16.0%** |
-| 3-month moving average | 18.6% |
-| Last month's value | 21.9% |
-| Same month last year | 24.4% |
-| Gradient boosting, 3 months ahead | 16.3% (moving average 23.0%) |
-
-80% range coverage: 75%.
-
-| Price change, 3 months ahead (mean absolute error) | Percentage points |
-|---|---|
-| **Gradient boosting** | **3.8** |
-| Assume no change | 6.3 |
-
-Direction accuracy on moves of more than 3%: about 87%. These numbers are on synthetic data; they show that the method works, not how accurate it will be on a real shop's data.
-
-### 3.4 Purchase plan (`planning.py`)
-
-```
-daily demand    = next-month forecast / 30
-safety stock    = 1.28 × σ × √((delivery days + 30) / 30)     (σ from the 80% range)
-reorder point   = daily demand × delivery days + safety stock
-base quantity   = demand over (delivery + 30 days) + safety stock − stock
-```
-
-Then, in order:
-
-- **Price rise of 5% or more expected:** add one more month of demand and order within a week, showing the estimated saving.
-- **Price fall of 5% or more expected:** buy only enough until delivery plus one week (unless a shortage is imminent).
-- **Organizational Memory:** multiply by the learned factor once 5 confirmed decisions exist.
-- **Limits:** cap by storage capacity and shelf life. Overstock and expiry mean no purchase.
-- **Supplier:** score = 0.65 × price premium + 0.20 × delivery time + 0.15 × quality gap.
-- **Budget:** the most urgent items are funded first; items that do not fit are marked.
-
-Risk levels: **understock (high)** if stock runs out before a delivery can arrive, **understock (medium)** below the reorder point, **expiry** if stock outlasts the shelf life, **overstock** above 3 months of demand or storage capacity.
-
-### 3.5 Organizational Memory and the research question (`personalization.py`, `evaluation.py`)
-
-`factor ← 0.7 × factor + 0.3 × (final quantity ÷ recommended quantity)`, learned only from confirmed accept/modify decisions and applied after 5 of them.
-
-The model lab compares three predictors of what an organization actually orders, on simulated organizations with known habits (months 24–35 held out):
-
-| Simulated organization | Generic MAE | Org-history MAE | Personalized MAE | Learned factor |
-|---|---|---|---|---|
-| Orders 25% below | 62.5 | 31.8 | **9.9** | 0.75 (true 0.75) |
-| Orders 20% above | 31.4 | 62.2 | **13.5** | 1.21 (true 1.20) |
-| Follows the suggestion | **19.5** | 66.8 | 20.7 | 1.01 (true 1.00) |
-
-Personalization recovers the true habit and clearly helps when a habit exists; when there is none it is about equal to the generic model, as expected.
-
-### 3.6 RFM (`rfm.py`)
-
-Recency, frequency and monetary values are turned into 1–5 percentile scores (ties share a rank, so it works for any number of customers). FM = ⌊(F + M) / 2⌋. Segments follow the standard R × FM grid: Champions, Loyal Customers, Potential Loyalists, New Customers, Promising, Need Attention, About to Sleep, At Risk, Can't Lose Them, Hibernating, Lost. Each segment has a description and a recommended action. Walk-in sales are excluded.
-
-### 3.7 Unusual purchases (`anomaly.py`)
-
-An Isolation Forest scores each purchase by how far its unit cost and quantity are from that item's median. A flag is raised only when a plain-language reason can be given. The test with injected anomalies meets the NFR8 target of at least 70% recall.
+1. Machine-learning models are initially trained using simulated data.
+2. Forecast accuracy on real organizational data depends on the quality and availability of historical records.
+3. The TCB market price report primarily covers selected staple food products.
+4. Some model administration functions are available through administrative APIs and commands rather than dedicated user-interface screens.
+5. The current implementation uses SQLite, which is suitable for demonstration and development but should be replaced with PostgreSQL for production deployment.
+6. The system prepares purchase orders but does not automatically place orders or make supplier payments.
 
 ---
 
-## 4. Demo data
+## 17. Future Enhancements
 
-Registering with demo data creates, for the current date:
+The following improvements are planned for future development:
 
-- 17 items: office and lab supplies used by departments, plus retail goods (eggs, noodles, drinks, cosmetics, rice and oil, with a Bangla item name);
-- 7 suppliers, 4 departments with budgets, about 60 customers with different behaviours, about 1,000 invoices, 36 months of prices, purchases and issues, and expenses;
-- a stock count chosen so the plan shows understock, overstock and expiry cases;
-- *Lab Gloves* with only 4 months of history (cold start);
-- six past decisions for *A4 Paper Ream* (orders about 80%) and *Instant Noodles* (about 115%), so Organizational Memory is active;
-- two unusual purchases (an expensive toner order and a very large water order).
+- Natural-language AI assistant for procurement-related questions.
+- Improved forecasting through real organizational purchasing data.
+- Advanced machine-learning model monitoring.
+- Dedicated model-quality and retraining dashboard.
+- Direct supplier communication through email and messaging integrations.
+- Multi-branch inventory management.
+- Multi-currency support.
+- Expanded market price monitoring.
+- Additional reporting and business intelligence features.
 
-All demo data is simulated.
+These enhancements aim to make ACE ProcureIQ more scalable, intelligent, and useful for larger organizations.
 
 ---
 
-## 5. Project structure
+## 18. Author Information
 
-```
-backend/
-  config/            settings and root URLs
-  accounts/          organizations, profiles, roles, authentication, team management
-  inventory/         departments, categories, items, suppliers, prices, transactions,
-                     stock replay (stock.py), CSV import/export (csv_io.py)
-  sales/             customers, invoices, payments, expenses
-  intelligence/
-    ml/              synthetic.py, features.py, forecasting.py, planning.py,
-                     personalization.py, evaluation.py, rfm.py, anomaly.py, registry.py
-    services.py      connects stored data to the ML code (one Analysis per request)
-    demo.py          demo data generator
-    models.py        ItemMemory, Recommendation, Decision, AlertDismissal
-    management/commands/  train_models, seed_demo
-    tests/           test_ml.py (pure ML), test_api.py (end to end)
-frontend/src/
-  App.jsx            navigation filtered by role permissions
-  api.js, format.js
-  components/        Charts.jsx (line/bar/donut/bars/sparkline), ui.jsx, icons.jsx
-  pages/             Dashboard, Alerts, Inventory, Movements, Sales, Customers, Forecast,
-                     Recommendations, RFM, Finance, DataIO, Settings, Auth
-```
+**Md Asif Raihan**  
+**Student ID:** 241-35-340
 
-## 6. API overview
+**Project Name:** ACE ProcureIQ  
+**Course:** SE331 – Software Engineering Design Capstone
 
-All endpoints are under `/api/` and require `Authorization: Token <token>`, except register and login.
+This project was developed as an academic capstone project to demonstrate the practical application of software engineering, full-stack web development, database management, machine learning, and system integration.
 
-| Endpoint | Purpose |
-|---|---|
-| `auth/register/`, `auth/login/`, `auth/logout/`, `auth/me/`, `auth/password/` | Account |
-| `auth/organization/`, `auth/members/`, `auth/roles/` | Organization settings, team, role matrix |
-| `departments/`, `categories/`, `items/`, `suppliers/`, `prices/`, `transactions/` | Inventory (CRUD) |
-| `customers/`, `customers/<id>/history/`, `invoices/`, `invoices/<id>/pay/`, `expenses/` | Sales and finance records |
-| `dashboard/`, `alerts/`, `anomalies/`, `finance/` | Overviews |
-| `forecast/?item=`, `recommendations/`, `recommendations/suppliers/<item>/` | Forecasts and purchase plan |
-| `decisions/`, `memory/` | Decisions and Organizational Memory |
-| `rfm/`, `models/` (GET card, POST retrain) | RFM and model lab |
-| `import/<kind>/`, `import/<kind>/template/`, `export/<kind>/` | CSV |
+The goal is to provide a practical and intelligent solution for improving procurement and inventory management in educational institutions and campus-based businesses.
 
-## 7. Security notes
+---
 
-Passwords are PBKDF2 hashes and must pass Django's validators. `SECRET_KEY` comes from `DJANGO_SECRET_KEY` or a generated, git-ignored file. Login and registration are rate limited, login returns one generic error, tokens are rotated on password change and deleted on logout or deactivation, and every query is scoped to the caller's organization. Before deploying: set `DJANGO_DEBUG=0`, use PostgreSQL, serve over HTTPS and set a real `DJANGO_SECRET_KEY`.
+## License
 
-## 8. Troubleshooting
+This project was developed for academic and educational purposes.
 
-| Problem | Fix |
-|---|---|
-| "Cannot reach the server" | The **ACE backend** window was closed; run `start.bat` again |
-| "The database is not set up yet" / `no such table` | Close the two windows and run `start.bat`; it creates the tables |
-| A terminal does not accept typing | It is running a server; open a new terminal with **+** or press Ctrl + C to stop it |
-| First dashboard load is slow | The models are being trained; run `python manage.py train_models` once beforehand |
-| Models fail to load after upgrading scikit-learn | They are retrained automatically, or run `python manage.py train_models` |
-| Port 8000 busy | `python manage.py runserver 8001` and change the port in `frontend/vite.config.js` |
-| Bangla looks broken in Excel | Exports are UTF-8 with BOM; for imports, save the CSV as *CSV UTF-8* |
+Please contact the author before redistributing or using the project commercially.
