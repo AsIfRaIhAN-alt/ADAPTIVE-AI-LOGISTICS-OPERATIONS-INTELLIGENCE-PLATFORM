@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+backend/db.sqlite3
+backend/.secret_key
+backend/ml_store/
+.env
+node_modules/
+frontend/dist/
+venv/
+.venv/
+.DS_Store
+backend/.ace_ai.json
